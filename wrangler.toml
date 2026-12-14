@@ -1,7 +1,17 @@
 name = "impressum-check"
 main = "src/index.ts"
-compatibility_date = "2026-11-03"
-# Kein route/custom domain gesetzt: Production-Deploy erst nach Safaks OK.
+compatibility_date = "2026-12-13"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
 [dev]
 port = 8794
 ip = "127.0.0.1"
+
+[[routes]]
+pattern = "impressum-mcp.ki-automatisieren.de"
+custom_domain = true

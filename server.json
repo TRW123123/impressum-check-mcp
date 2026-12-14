@@ -1,10 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "de.ki-automatisieren/impressum-check",
-  "title": "Impressum-Check",
-  "description": "Prüft Impressum-Pflichtangaben nach § 5 DDG: Ampel je Feld, Quellen, keine Rechtsberatung.",
-  "version": "0.1.0",
-  "websiteUrl": "https://www.ki-automatisieren.de",
+  "title": "Impressum-Check (§ 5 DDG)",
+  "description": "Prüft deutsche Websites auf § 5 DDG Impressum-Pflichtangaben: Ampel, Quellen, 0 Speicherung.",
+  "version": "0.2.0",
+  "websiteUrl": "https://ki-automatisieren.de/start/",
+  "repository": {
+    "url": "https://github.com/TRW123123/impressum-check-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",

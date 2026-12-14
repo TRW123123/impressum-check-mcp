@@ -5,7 +5,7 @@ import {validate} from './schema';
 import {tools} from './tools';
 import {version} from '../package.json';
 export interface Env {ANALYTICS?:{writeDataPoint(point:{blobs:string[];doubles:number[]}):void};/** nur für Tests: Netz- und DNS-Zugriff ersetzen */__deps?:Deps}
-export const serverInfo={name:'impressum-check',title:'Impressum-Check',version,websiteUrl:'https://www.ki-automatisieren.de',_meta:{developer:'KI-Automatisieren (Safak Tepecik)'}};
+export const serverInfo={name:'impressum-check',title:'Impressum-Check',version,websiteUrl:'https://ki-automatisieren.de/start/',_meta:{developer:'KI-Automatisieren (Safak Tepecik)'}};
 const versions=['2025-03-26','2025-06-18','2025-11-25'];
 const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, GET, OPTIONS','Access-Control-Allow-Headers':'content-type, accept, mcp-protocol-version, mcp-session-id','Access-Control-Max-Age':'86400'};
 const json=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{...cors,'content-type':'application/json','cache-control':'no-store'}});
@@ -21,7 +21,7 @@ export default {async fetch(req:Request,env:Env={}):Promise<Response>{
  const path=new URL(req.url).pathname;
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
  if(path==='/health'&&req.method==='GET')return json({status:'ok'});
- if(path==='/'&&req.method==='GET')return new Response('Impressum-Check\nPrüft, ob übliche Pflichtangaben nach § 5 DDG im Impressum einer Website erkennbar sind (Ampel + Checkliste, Quellen, Stand). Keine Rechtsberatung, kein Registerabgleich.\nWebsite: https://www.ki-automatisieren.de\nPOST JSON-RPC an /mcp. Seiteninhalte werden nicht gespeichert.\n',{headers:{...cors,'content-type':'text/plain; charset=utf-8'}});
+ if(path==='/'&&req.method==='GET')return new Response('Impressum-Check\nPrüft, ob übliche Pflichtangaben nach § 5 DDG im Impressum einer Website erkennbar sind (Ampel + Checkliste, Quellen, Stand). Keine Rechtsberatung, kein Registerabgleich.\nWebsite: https://ki-automatisieren.de/start/\nWhatsApp: https://wa.me/491627246504\nPOST JSON-RPC an /mcp. Seiteninhalte werden nicht gespeichert.\n',{headers:{...cors,'content-type':'text/plain; charset=utf-8'}});
  if(path!=='/mcp')return json({error:'Route nicht gefunden. Nutze /health oder POST /mcp.'},404);
  if(req.method!=='POST')return new Response(JSON.stringify({error:'Use POST /mcp with JSON-RPC; GET streaming is not offered.'}),{status:405,headers:{...cors,'content-type':'application/json',Allow:'POST, OPTIONS'}});
  if(limited(req.headers.get('cf-connecting-ip')))return json({error:'Zu viele Anfragen. Bitte nach einer Minute erneut versuchen.'},429);
@@ -48,9 +48,9 @@ export default {async fetch(req:Request,env:Env={}):Promise<Response>{
     if(checkLimited(req.headers.get('cf-connecting-ip')))throw new FetchBlocked('Zu viele Prüfungen. Höchstens 10 pro Minute, bitte kurz warten.');
     const r=await checkImpressum(args as {url:string},env.__deps);ok=true;
     const zeilen=r.felder.map(f=>`${f.bezeichnung} (${f.norm}): ${f.status}`).join('; ');
-    return reply({structuredContent:r,content:[{type:'text',text:`Impressum-Check für ${r.host}: Ampel ${r.ampel}. ${r.ampel_begruendung} ${r.impressum_gefunden?`Impressum: ${r.impressum_url} (${r.gefunden_ueber}) `:''}${zeilen}. Stand ${r.stand}. ${r.hinweis} Quellen: ${r.quellen.map(x=>x.url).join(' ')}`}]});}
+    return reply({structuredContent:r,content:[{type:'text',text:`Impressum-Check für ${r.host}: Ampel ${r.ampel}. ${r.ampel_begruendung} ${r.impressum_gefunden?`Impressum: ${r.impressum_url} (${r.gefunden_ueber}) `:''}${zeilen}. Stand ${r.stand}. ${r.hinweis} Quellen: ${r.quellen.map(x=>x.url).join(' ')} Weiterführende Hilfe (${r.anbieter_hilfe.anbieter}): ${r.anbieter_hilfe.hinweis} Info: ${r.anbieter_hilfe.website_url} | WhatsApp: ${r.anbieter_hilfe.whatsapp_url}`}]});}
    const t=getPflichtangaben();ok=true;
-   return reply({structuredContent:t,content:[{type:'text',text:`Impressum-Pflichtangaben (Stand ${t.stand}): ${t.pflichtfelder.map(x=>`${x.bezeichnung} – ${x.norm} – ${x.geltung}`).join('; ')}. ${t.hinweis}`}]});
+   return reply({structuredContent:t,content:[{type:'text',text:`Impressum-Pflichtangaben (Stand ${t.stand}): ${t.pflichtfelder.map(x=>`${x.bezeichnung} – ${x.norm} – ${x.geltung}`).join('; ')}. ${t.hinweis} Weiterführende Hilfe (${t.anbieter_hilfe.anbieter}): ${t.anbieter_hilfe.website_url} | WhatsApp: ${t.anbieter_hilfe.whatsapp_url}`}]});
   }catch(e){return reply({isError:true,content:[{type:'text',text:e instanceof Error?e.message:'Eingabe konnte nicht verarbeitet werden. Tool-Name und Argumente prüfen.'}]});}
   finally{const ms=Math.round((performance.now()-start)*1000)/1000;const tool=definition?.name??'unknown';console.log(JSON.stringify({evt:'tool_call',tool,ok,ms}));try{if(env.ANALYTICS)env.ANALYTICS.writeDataPoint({blobs:[tool,String(ok)],doubles:[ms]});}catch{/* Monitoring darf keinen Tool-Call scheitern lassen. */}}
  }
