@@ -5,7 +5,7 @@ Remote-MCP-Server für lokale Betriebe und Handwerk: Sind die üblichen Pflichta
 **Keine Rechtsberatung, kein Abmahn-Schutz, keine Garantie für Vollständigkeit.** Das Tool erkennt Angaben per Mustererkennung im Text. Ob sie inhaltlich stimmen und welche bedingten Pflichten gelten, prüft es nicht. Kein Abgleich mit dem Handelsregister oder anderen Registern.
 
 - Registry-Name (vorbereitet, nicht eingereicht): `de.ki-automatisieren/impressum-check`
-- Website: https://www.ki-automatisieren.de
+- Website: https://ki-automatisieren.de
 - Entwickler: KI-Automatisieren (Safak Tepecik)
 - Lizenz: MIT
 - Transport: Streamable HTTP, JSON-RPC 2.0 auf `POST /mcp`; `GET /health`; Protokollversionen 2025-03-26, 2025-06-18, 2025-11-25
@@ -62,7 +62,7 @@ Norm-Stand: DDG vom 6. Mai 2024 (BGBl. 2024 I Nr. 149); laut gesetze-im-internet
 - Hostnamen wie `localhost`, `*.local`, `*.internal`, `metadata.google.internal` und Hosts ohne Punkt werden abgelehnt.
 - Vor **jedem** Abruf, auch nach jedem Redirect, wird der Host per DNS-over-HTTPS (Cloudflare, kostenlos, ohne Schlüssel) aufgelöst. Zeigt eine A/AAAA-Adresse auf ein privates, Loopback-, Link-Local-, CGNAT-, Metadata-, Multicast-, Doku- oder reserviertes Netz (IPv4 und IPv6, inkl. IPv4-mapped, NAT64, 6to4), wird nicht abgerufen.
 - Redirects manuell, höchstens 3; 8 s Timeout je Abruf; Body höchstens 1,5 MB; nur HTML wird ausgewertet; höchstens 6 Seitenabrufe pro Prüfung.
-- User-Agent: `ImpressumCheckMCP/0.1 (+https://www.ki-automatisieren.de; …)`.
+- User-Agent: `ImpressumCheckMCP/0.1 (+https://ki-automatisieren.de; …)`.
 - Rate-Limit pro Isolate: 120 Anfragen/Minute/IP, davon höchstens 10 `check_impressum`. IPs werden nicht geloggt.
 - Geloggt werden nur Tool-Name, Erfolg und Dauer. Seiteninhalte werden nur im Speicher verarbeitet und nicht gespeichert.
 - Bekannte Grenze: Zwischen DNS-Prüfung und Abruf löst die Laufzeit den Namen erneut auf (DNS-Rebinding mit sehr kurzer TTL ist theoretisch möglich). Cloudflare Workers erreichen private Netze ohnehin nicht direkt; auf anderen Laufzeiten zusätzlich Egress-Regeln setzen.

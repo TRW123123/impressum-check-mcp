@@ -3,7 +3,7 @@
 # Prüft live genau EINE eigene Domain (höchstens 6 Seitenabrufe), kein Crawling.
 set -euo pipefail
 base="${1:-http://127.0.0.1:8794}"
-site="${2:-https://www.ki-automatisieren.de}"
+site="${2:-https://ki-automatisieren.de}"
 call() {
   curl --fail-with-body --silent --show-error --max-time 40 "$base/mcp" -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' --data "$1"
   echo

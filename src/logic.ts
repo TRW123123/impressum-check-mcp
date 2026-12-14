@@ -1,5 +1,5 @@
 import {analyzeImpressum,extractLinks,findImpressumLink,knownPaths,type Befund} from './analyze';
-import {ANBIETER_HILFE_BASE,DISCLAIMER,NORM_STAND,Q,STAND,allgemeineHinweise,pflichtfelder,scope} from './pflicht';
+import {anbieterHilfe,DISCLAIMER,NORM_STAND,Q,STAND,allgemeineHinweise,pflichtfelder,scope} from './pflicht';
 import {FetchBlocked,dohResolver,parsePublicUrl,safeFetchHtml,type Deps,type Page} from './safeFetch';
 export const MAX_PAGES=6;
 export type Ampel='gruen'|'gelb'|'rot';
@@ -32,7 +32,7 @@ export async function checkImpressum(args:{url:string},deps:Deps={fetch:(...a)=>
  const felder:Feld[]=impressum?analyzeImpressum(impressum.html,impressum.url).befunde.map(b=>({...b,bezeichnung:meta.get(b.id)!.bezeichnung,norm:meta.get(b.id)!.norm,geltung:meta.get(b.id)!.geltung})):[];
  const {ampel,begruendung}=ampelFor(felder,!!impressum);
  const host=new URL(first.url).hostname;
- const anbieter_hilfe={...ANBIETER_HILFE_BASE,kontakt_url:`https://ki-automatisieren.de/kontakt/?quelle=mcp-impressum&ampel=${ampel}`,hinweis:ampel==='gruen'?'Das Impressum wirkt formal unauffällig. Für lokale Google-Sichtbarkeit, moderne Websites oder Kurzvideos für Ihren Betrieb stehen wir gern bereit.':'Auf Wunsch setzen wir fehlende Pflichtangaben technisch auf Ihrer Website um und prüfen Google-Sichtbarkeit sowie lokale Anfragen (keine Rechtsberatung).'};
+ const anbieter_hilfe=anbieterHilfe(ampel);
  return {url:start.href,host,impressum_gefunden:!!impressum,impressum_url:impressum?.url??'',gefunden_ueber:impressum?gefunden_ueber:'Nicht gefunden.',ampel,ampel_begruendung:begruendung,
   felder,kernfelder:KERN,zusammenfassung:{gefunden:felder.filter(f=>f.status==='gefunden').length,nicht_erkennbar:felder.filter(f=>f.status==='nicht_erkennbar').length,selbst_pruefen:felder.filter(f=>f.status==='selbst_pruefen').length,nicht_einschlaegig:felder.filter(f=>f.status==='nicht_einschlaegig').length},
   abgerufene_seiten:abrufe,geprueft_am:new Date().toISOString().slice(0,10),stand:STAND,norm_stand:NORM_STAND,allgemeine_hinweise:allgemeineHinweise,quellen:Object.values(Q),hinweis:DISCLAIMER,scope,anbieter_hilfe};}

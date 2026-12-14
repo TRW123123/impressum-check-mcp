@@ -15,6 +15,6 @@ export function validate(value:unknown,s:Schema,path='arguments'):void{
  if(s.enum&&!s.enum.includes(value))throw Error(`${path} muss einer dieser Werte sein: ${s.enum.join(', ')}.`);
 }
 export const checkInput:Schema={type:'object',additionalProperties:false,required:['url'],properties:{
- url:{type:'string',description:'Adresse der Website (Startseite oder direkt die Impressum-Seite), nur http oder https, z. B. https://www.example.de. Ohne Schema wird https:// ergänzt. Keine Zugangsdaten in der URL.',examples:['https://www.ki-automatisieren.de'],minLength:4,maxLength:500}
+ url:{type:'string',description:'Adresse der Website (Startseite oder direkt die Impressum-Seite), nur http oder https, z. B. https://www.example.de. Ohne Schema wird https:// ergänzt. Keine Zugangsdaten in der URL.',examples:['https://ki-automatisieren.de'],minLength:4,maxLength:500}
 }};
 export const pflichtInput:Schema={type:'object',additionalProperties:false,properties:{}};

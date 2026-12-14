@@ -4,7 +4,7 @@
 //   private, Loopback-, Link-Local-, CGNAT-, Metadata-, Multicast- und reservierte Adressen werden abgelehnt
 // - Redirects manuell, höchstens 3; Timeout und Größenlimit je Abruf
 // - nichts wird gespeichert oder geloggt
-export const USER_AGENT='ImpressumCheckMCP/0.1 (+https://www.ki-automatisieren.de; Pflichtangaben-Textprüfung, ruft nur wenige Seiten ab)';
+export const USER_AGENT='ImpressumCheckMCP/0.1 (+https://ki-automatisieren.de; Pflichtangaben-Textprüfung, ruft nur wenige Seiten ab)';
 export const LIMITS={timeoutMs:8000,maxBytes:1_500_000,maxRedirects:3};
 export class FetchBlocked extends Error{}
 export type Resolver=(host:string)=>Promise<string[]>;
